@@ -1,0 +1,5 @@
+<paths>
+ <files-path name="received" path="Полученные/"/>
+ <cache-path name="shared" path="."/>
+ <external-path name="external" path="."/>
+</paths>
