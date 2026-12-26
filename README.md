@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="logo.png" width="100%" alt="AirDrop Connect">
+</p>
+
+# AirDrop Connect 1.1
 # AirDrop Connect 1.1
 
 ## File Transfer Between Windows and Android
