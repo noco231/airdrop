@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" width="100%" alt="AirDrop Connect">
+  <img src="logo.png" width="50%" alt="AirDrop Connect">
 </p>
 
 # AirDrop Connect 1.1
