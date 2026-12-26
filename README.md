@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="banner.png" width="100%" alt="AirDrop Connect">
+</p>
+
+<p align="center">
   <img src="logo.png" width="50%" alt="AirDrop Connect">
 </p>
 
