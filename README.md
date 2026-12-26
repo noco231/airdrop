@@ -3,7 +3,6 @@
 </p>
 
 # AirDrop Connect 1.1
-# AirDrop Connect 1.1
 
 ## File Transfer Between Windows and Android
 
