@@ -1,23 +1,38 @@
 # AirDrop Connect 1.1
 
-## iPhone с iOS 18
+## File Transfer Between Windows and Android
 
-Проект пока еще не настроен на iOS 18.0 и новее, включая 18.7.12. [Сборка и установка на iPhone](IPHONE.md).
+Install the update on both devices. Connect them to the same local network and open the application. Port 47832 is used for device discovery and file transfers over UDP and TCP.
 
-В режиме «Отправить» на iPhone доступны «Файлы», «Папка», «Фото», «Видео» и «Текст». Для обмена с Android и Windows используйте QR-код или IP-адрес. Оставляйте приложение открытым на время передачи.
+If the devices cannot discover each other, check your router's client isolation settings and ensure the application is allowed to access private networks in Windows. You can also select "By IP" or scan the computer's QR code using your phone.
 
-## Обмен с Windows и Android
+When connecting for the first time, verify the codes displayed on both devices. Trusted senders can save files without additional confirmation. Trusted devices can be removed in Settings. Do not open files from unknown senders.
 
-Установите обновление на обоих устройствах. Подключите их к одной локальной сети и откройте приложение. Для поиска и передачи используется порт 47832 по UDP и TCP. Если устройства не видят друг друга, проверьте изоляцию клиентов на роутере и доступ приложения к частной сети в Windows. Можно выбрать «По IP» или отсканировать QR-код компьютера с телефона.
+"Photos" opens the image picker. "Text" allows you to include a message with your transfer. Select a recipient and press "Send". Text can be selected or copied.
 
-При первом подключении сверьте коды обоих устройств. Доверенный отправитель сможет сохранять файлы без нового запроса. Удалить доверие можно в настройках. Не открывайте файлы от неизвестных отправителей.
+When you click a file, Windows reveals it in File Explorer, while Android opens it using an installed application. In the transfer history, the ⓘ button displays the file path and SHA-256 hash.
 
-«Фото» открывает выбор изображений. «Текст» позволяет добавить сообщение к отправке. Выберите получателя и нажмите «Отправить». Текст можно выделить или скопировать. При нажатии на файл Windows показывает его в Проводнике, Android открывает установленным приложением. В истории кнопка ⓘ показывает путь и SHA-256.
+By default, Android files are stored in the application's private storage. To save files to a shared folder, select it in Settings. This feature and the built-in file manager require access to all files. This permission is not required when selecting photos from the system gallery.
 
-По умолчанию файлы Android находятся в хранилище приложения. Для сохранения в общей папке выберите её в настройках. Для этого и встроенного файлового менеджера требуется доступ ко всем файлам. Для выбора фото из системной галереи он не нужен. Сохраните нужные файлы в общей папке до удаления приложения. Общая папка Windows по умолчанию — Downloads/AirDrop Connect в профиле пользователя.
+Save important files to a shared folder before uninstalling the application. The default shared folder on Windows is Downloads/AirDrop Connect in the user's profile.
 
-Для обмена в фоне сверните приложение. Не закрывайте его полностью. На Android работа зависит от ограничений энергосбережения. При прерывании снова выберите тот же файл и получателя. Приложение продолжит с сохранённого смещения при совпадении имени и SHA-256.
+To transfer files in the background, minimize the application without closing it completely. On Android, background operation depends on battery optimization restrictions.
 
-## Исходный код
+If a transfer is interrupted, select the same file and recipient again. The application will resume from the saved offset if the filename and SHA-256 hash match.
 
-Проект собран на Windows x64 с Flutter 3.50.3, Android SDK 36, Visual Studio Build Tools 2022 и Inno Setup 6. Сценарий tools/build.ps1 поддерживает команды deps, check, windows, apk и pack. Сценарий tools/sign.ps1 создаёт ключ только при его отсутствии. Для обновлений уже установленной Android-версии требуется исходный ключ в профиле пользователя .airdrop-connect. В архив он не включён.
+## Source Code
+
+The project was built on Windows x64 using:
+
+- Flutter 3.50.3
+- Android SDK 36
+- Visual Studio Build Tools 2022
+- Inno Setup 6
+
+The tools/build.ps1 script supports the following commands: deps, check, windows, apk, and pack.
+
+The tools/sign.ps1 script generates a signing key only if one does not already exist.
+
+Updating an existing Android installation requires the original signing key stored in the .airdrop-connect directory within the user's profile.
+
+The signing key is not included in the archive.
